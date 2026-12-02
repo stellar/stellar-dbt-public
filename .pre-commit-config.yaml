@@ -27,6 +27,7 @@ repos:
         additional_dependencies:
           [
             "sqlfluff-templater-dbt==3.5.0",
+            "dbt-core>=1.10,<2",
             "dbt-bigquery==1.10.3",
             "python-dotenv",
           ]
@@ -37,6 +38,7 @@ repos:
         additional_dependencies:
           [
             "sqlfluff-templater-dbt==3.5.0",
+            "dbt-core>=1.10,<2",
             "dbt-bigquery==1.10.3",
             "python-dotenv",
           ]
