@@ -1,7 +1,7 @@
-click==8.4.2
-dbt-bigquery==1.12.0
+click==8.5.1
+dbt-bigquery==1.12.5
 MarkupSafe==3.0.4
 pre-commit==4.7.0
 pytz==2026.6
-sqlfluff==4.5.0
-sqlfluff-templater-dbt==4.5.0
+sqlfluff==4.6.0
+sqlfluff-templater-dbt==4.6.0
