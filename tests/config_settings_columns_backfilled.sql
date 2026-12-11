@@ -1,10 +1,10 @@
--- A column NULL on only some rows of a config_setting_id came from a newer stellar-etl and was never
--- re-exported into older ledgers. Arrays are skipped: BigQuery stores a NULL array as [].
+-- stellar-etl fills every column on every row (zeros outside a row's own group), so a NULL next to values
+-- elsewhere in the table marks a row exported before that column existed. Arrays are skipped: BigQuery stores a NULL array as [].
 {{ config(
     severity="error"
     , tags=["singular_test_daily"]
     , enabled=(target.name == "prod" and var("is_singular_airflow_task") == "true")
-    , meta={"exception_scope": {"entity_columns": ["config_setting_id"], "allows_day_scope": false}}
+    , meta={"exception_scope": {"entity_columns": ["config_setting_id", "column_name"], "allows_day_scope": false}}
     )
 }}
 
@@ -26,11 +26,22 @@ with
         {% endfor %}
     )
 
+    , with_table_fill as (
+        select
+            null_counts.*
+            , sum(null_counts.total_rows - null_counts.null_rows) over (partition by null_counts.column_name) as filled_rows_in_table
+        from null_counts
+    )
+
 select *
-from null_counts
+from with_table_fill
 where
-    null_counts.null_rows between 1 and null_counts.total_rows - 1
+    with_table_fill.null_rows > 0
+    and with_table_fill.filled_rows_in_table > 0
     {{ exclude_test_exceptions(
         ref('public_test_exceptions')
-        , entity_columns={'config_setting_id': 'null_counts.config_setting_id'}
+        , entity_columns={
+            'config_setting_id': 'with_table_fill.config_setting_id'
+            , 'column_name': 'with_table_fill.column_name'
+        }
     ) }}
