@@ -146,6 +146,48 @@ models:
       - name: bucket_list_size_window
         description: '{{ doc("bucket_list_size_window") }}'
 
+      - name: ledger_max_disk_read_entries
+        description: '{{ doc("ledger_max_disk_read_entries") }}'
+
+      - name: ledger_max_disk_read_bytes
+        description: '{{ doc("ledger_max_disk_read_bytes") }}'
+
+      - name: tx_max_disk_read_entries
+        description: '{{ doc("tx_max_disk_read_entries") }}'
+
+      - name: tx_max_disk_read_bytes
+        description: '{{ doc("tx_max_disk_read_bytes") }}'
+
+      - name: fee_disk_read_ledger_entry
+        description: '{{ doc("fee_disk_read_ledger_entry") }}'
+
+      - name: fee_write_1kb
+        description: '{{ doc("fee_write_1kb") }}'
+
+      - name: fee_disk_read_1kb
+        description: '{{ doc("fee_disk_read_1kb") }}'
+
+      - name: soroban_state_target_size_bytes
+        description: '{{ doc("soroban_state_target_size_bytes") }}'
+
+      - name: rent_fee_1kb_soroban_state_size_low
+        description: '{{ doc("rent_fee_1kb_soroban_state_size_low") }}'
+
+      - name: rent_fee_1kb_soroban_state_size_high
+        description: '{{ doc("rent_fee_1kb_soroban_state_size_high") }}'
+
+      - name: soroban_state_rent_fee_growth_factor
+        description: '{{ doc("soroban_state_rent_fee_growth_factor") }}'
+
+      - name: live_soroban_state_size_window_sample_size
+        description: '{{ doc("live_soroban_state_size_window_sample_size") }}'
+
+      - name: live_soroban_state_size_window_sample_period
+        description: '{{ doc("live_soroban_state_size_window_sample_period") }}'
+
+      - name: live_soroban_state_size_window
+        description: '{{ doc("live_soroban_state_size_window") }}'
+
       - name: ledger_max_dependent_tx_clusters
         description: '{{ doc("ledger_max_dependent_tx_clusters") }}'
 

@@ -20,6 +20,7 @@
     'batch_insert_ts',
     'ledger_sequence',
     'bucket_list_size_window',
+    'live_soroban_state_size_window',
     'closed_at',
     'closed_at_ms',
     'airflow_start_ts',
@@ -54,15 +55,18 @@ with
             {% endif %}
         {% endfor %}
     )
+
+    , windowed as (
+        select
+            metric as config_setting_name
+            , val as setting_value
+            , valid_from
+            , lead(valid_from) over (partition by metric order by valid_from) as valid_to
+        from unpivoted
+    )
+
 select
     *
     , valid_to is null as is_current_setting
-from (
-    select
-        metric as config_setting_name
-        , val as setting_value
-        , valid_from
-        , lead(valid_from) over (partition by metric order by valid_from) as valid_to
-    from unpivoted
-)
+from windowed
 order by config_setting_name, valid_from
