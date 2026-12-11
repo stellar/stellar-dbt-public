@@ -2,7 +2,7 @@
 -- re-exported into older ledgers. Arrays are skipped: BigQuery stores a NULL array as [].
 {{ config(
     severity="error"
-    , tags=["singular_test"]
+    , tags=["singular_test_daily"]
     , enabled=(target.name == "prod" and var("is_singular_airflow_task") == "true")
     , meta={"exception_scope": {"entity_columns": ["config_setting_id"], "allows_day_scope": false}}
     )
