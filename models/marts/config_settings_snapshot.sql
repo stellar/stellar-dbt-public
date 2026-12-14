@@ -52,6 +52,9 @@
     'batch_run_date',
     'batch_insert_ts',
     'ledger_sequence',
+    'last_modified_ledger',
+    'ledger_entry_change',
+    'auto_bump_ledgers',
     'bucket_list_size_window',
     'live_soroban_state_size_window',
     'closed_at',
@@ -68,6 +71,11 @@
 {% set filtered_cols = [] %}
 {% for col in columns %}
     {% if col.name not in excluded_cols %}
+        {% if col.name not in setting_group %}
+            {{ exceptions.raise_compiler_error(
+                "config_settings_snapshot: column '" ~ col.name ~ "' is in neither settings_by_group nor excluded_cols"
+            ) }}
+        {% endif %}
         {% do filtered_cols.append(col) %}
     {% endif %}
 {% endfor %}
@@ -81,11 +89,7 @@ with
                 , {{ metric.name }} as val
                 , closed_at as valid_from
             from {{ ref('stg_config_settings') }}
-            {% if metric.name in setting_group %}
-                where config_setting_id = {{ setting_group[metric.name] }}
-            {% else %}
-                where {{ metric.name }} <> 0
-            {% endif %}
+            where config_setting_id = {{ setting_group[metric.name] }}
             group by 1, 2, 3
             {% if not loop.last %}
                 union all
