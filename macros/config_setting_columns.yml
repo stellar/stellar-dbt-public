@@ -1,0 +1,14 @@
+version: 2
+
+macros:
+  - name: config_setting_columns
+    description: >
+      Returns a dict of config_setting_id (XDR ConfigSettingID) to the `stg_config_settings` columns that id owns.
+      stellar-etl pads every column outside a row's own id with 0, so read a column only from its owner's rows.
+      Add new settings here when a protocol release adds them.
+    docs:
+      show: true
+    arguments:
+      - name: include_legacy_names
+        type: boolean
+        description: Also return the pre-protocol 23 column names, which hold the same values as their new names. Default false.
