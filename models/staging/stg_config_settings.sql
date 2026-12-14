@@ -50,6 +50,20 @@ with
             , ledger_max_tx_count
             , bucket_list_size_window
             -- P23 config settings
+            , ledger_max_disk_read_entries
+            , ledger_max_disk_read_bytes
+            , tx_max_disk_read_entries
+            , tx_max_disk_read_bytes
+            , fee_disk_read_ledger_entry
+            , fee_write_1kb
+            , fee_disk_read_1kb
+            , soroban_state_target_size_bytes
+            , rent_fee_1kb_soroban_state_size_low
+            , rent_fee_1kb_soroban_state_size_high
+            , soroban_state_rent_fee_growth_factor
+            , live_soroban_state_size_window_sample_size
+            , live_soroban_state_size_window_sample_period
+            , live_soroban_state_size_window
             , ledger_max_dependent_tx_clusters
             , tx_max_footprint_entries
             , ledger_target_close_time_milliseconds

@@ -241,7 +241,7 @@ Fee per ledger entry read from disk (Protocol 23 successor of `fee_read_ledger_e
 {% enddocs %}
 
 {% docs fee_write_1kb %}
-Fee per 1kb written to the ledger (Protocol 23 state-archival setting).
+Fee per 1kb written to the ledger (P23 ledger cost extension).
 {% enddocs %}
 
 {% docs ledger_max_disk_read_bytes %}
