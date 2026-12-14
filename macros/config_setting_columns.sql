@@ -1,4 +1,4 @@
-{% macro config_setting_columns(include_legacy_names=false) %}
+{% macro config_setting_columns(include_legacy_names=false, include_windows=true) %}
     {#- config_setting_id (XDR ConfigSettingID) -> the stg_config_settings columns it owns. stellar-etl pads every
         column outside a row's own id with 0, so a column is only real on its owner's rows. -#}
     {% set columns_by_id = {
@@ -41,6 +41,11 @@
         {% for config_setting_id, cols in legacy_names_by_id.items() %}
             {% do columns_by_id.update({config_setting_id: columns_by_id[config_setting_id] + cols}) %}
         {% endfor %}
+    {% endif %}
+
+    {#- The size window (id 12) only refreshes at upgrades in raw. -#}
+    {% if not include_windows %}
+        {% do columns_by_id.pop(12) %}
     {% endif %}
 
     {% do return(columns_by_id) %}
