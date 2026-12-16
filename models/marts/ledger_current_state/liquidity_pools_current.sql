@@ -56,6 +56,15 @@ with
             -- The extra day date_sub is useful in the case the first scheduled run for a day is skipped
             -- because the DAG is configured with catchup=false
             and lp.closed_at >= timestamp(date_sub(date('{{ var("batch_start_date") }}'), interval 1 day))
+            -- Skip rows older than the state already stored for the key. Re-running an old batch
+            -- window (e.g. a cleared Airflow run) would otherwise merge a stale row over a newer one.
+            and not exists (
+                select 1
+                from {{ this }} as existing
+                where
+                    existing.liquidity_pool_id = lp.liquidity_pool_id
+                    and existing.closed_at > lp.closed_at
+            )
     {% endif %}
         qualify row_number()
             over (
