@@ -14,6 +14,7 @@ sources:
                 - contract_code_ext_v
                 - last_modified_ledger
                 - ledger_entry_change
+                - closed_at
               date_column_name: "closed_at"
               greater_than_equal_to: "2 day"
               meta:
