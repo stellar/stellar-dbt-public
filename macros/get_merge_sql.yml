@@ -1,0 +1,28 @@
+version: 2
+
+macros:
+  - name: get_merge_sql
+    description: >
+      Overrides dbt-core's `get_merge_sql` for this package. A model with the config
+      `merge_if_newer_column` (the `ledger_current_state` models use `closed_at`) only
+      updates a matched row when the incoming value is >= the stored one, so re-running an
+      old batch window cannot overwrite newer state. Models without the config get the
+      adapter's default merge. See the macro header.
+    docs:
+      show: true
+    arguments:
+      - name: target
+        type: relation
+        description: The incremental model's existing table (`DBT_INTERNAL_DEST`).
+      - name: source
+        type: relation
+        description: The temp relation holding the batch's rows (`DBT_INTERNAL_SOURCE`).
+      - name: unique_key
+        type: string | list
+        description: The model's `unique_key`; required when `merge_if_newer_column` is set.
+      - name: dest_columns
+        type: list
+        description: Columns of the target table, passed through to the default merge.
+      - name: incremental_predicates
+        type: list
+        description: The model's `incremental_predicates`, passed through to the default merge.
