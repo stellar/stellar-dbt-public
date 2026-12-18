@@ -1,7 +1,7 @@
 {#
     Overrides dbt-core's get_merge_sql for this package's models.
 
-    A model that sets `merge_if_newer_column` (e.g. "closed_at") only updates a matched row when the
+    A model that sets `merge_if_newer_column` in its meta (e.g. "closed_at") only updates a matched row when the
     incoming value of that column is >= the stored one:
 
         when matched and DBT_INTERNAL_SOURCE.closed_at >= DBT_INTERNAL_DEST.closed_at then update set ...
@@ -14,7 +14,7 @@
 #}
 {% macro get_merge_sql(target, source, unique_key, dest_columns, incremental_predicates=none) -%}
     {%- set merge_sql = adapter.dispatch('get_merge_sql', 'dbt')(target, source, unique_key, dest_columns, incremental_predicates) -%}
-    {%- set newer_column = config.get('merge_if_newer_column') -%}
+    {%- set newer_column = config.meta_get('merge_if_newer_column') -%}
     {%- if not newer_column -%}
         {{ return(merge_sql) }}
     {%- endif -%}

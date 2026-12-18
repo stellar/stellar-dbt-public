@@ -1,14 +1,13 @@
 {% set meta_config = {
     "materialized": "incremental",
     "incremental_strategy": "merge",
-    "merge_if_newer_column": "closed_at",
     "unique_key": ["key_hash"],
     "cluster_by": ["key_hash"],
     "tags": ["current_state"]
 } %}
 
 {{ config(
-    meta=meta_config,
+    meta=dict(meta_config, merge_if_newer_column="closed_at"),
     **meta_config,
     )
 }}

@@ -1,14 +1,13 @@
 {% set meta_config = {
     "materialized": "incremental",
     "incremental_strategy": "merge",
-    "merge_if_newer_column": "closed_at",
     "unique_key": "liquidity_pool_id",
     "cluster_by": ["asset_a_code", "asset_a_issuer", "asset_b_code", "asset_b_issuer"],
     "tags": ["current_state"]
 } %}
 
 {{ config(
-    meta=meta_config,
+    meta=dict(meta_config, merge_if_newer_column="closed_at"),
     **meta_config,
     )
 }}
