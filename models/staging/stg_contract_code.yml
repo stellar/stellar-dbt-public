@@ -10,8 +10,9 @@ models:
             - contract_code_hash
             - last_modified_ledger
             - ledger_entry_change
+            - ledger_sequence
           meta:
-            description: "Tests the uniqueness combination of: contract_code_hash, last_modified_ledger, and ledger_entry_change."
+            description: "Tests the uniqueness combination of: contract_code_hash, last_modified_ledger, ledger_entry_change, and ledger_sequence."
     columns:
       - name: contract_code_hash
         description: '{{ doc("contract_code_hash") }}'
