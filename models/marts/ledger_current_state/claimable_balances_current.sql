@@ -6,7 +6,7 @@
 } %}
 
 {{ config(
-    meta=meta_config,
+    meta=dict(meta_config, merge_if_newer_column="closed_at"),
     **meta_config,
     )
 }}
