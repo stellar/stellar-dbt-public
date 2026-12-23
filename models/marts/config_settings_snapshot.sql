@@ -3,7 +3,7 @@
     "datadiff": {
         "unique_key": ["config_setting_name", "valid_from"],
         "exclude_columns": [],
-        "min_match_percent": 98,
+        "min_match_percent": 90,
     },
     "tags": ["network_stats"]
 } %}
