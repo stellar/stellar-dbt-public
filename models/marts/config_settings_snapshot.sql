@@ -1,4 +1,9 @@
 {% set meta_config = {
+    "datadiff": {
+        "unique_key": ["config_setting_name", "valid_from"],
+        "exclude_columns": [],
+        "min_match_percent": 98,
+    },
     "tags": ["network_stats"]
 } %}
 
