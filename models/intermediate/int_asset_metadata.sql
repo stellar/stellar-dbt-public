@@ -1,4 +1,5 @@
 {% set meta_config = {
+    "materialized": "table",
     "tags": ["assets"]
 } %}
 

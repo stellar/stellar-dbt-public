@@ -1,4 +1,5 @@
 {{ config(
+    materialized = 'table',
     cluster_by =["asset_a", "asset_b"]
     )
 }}

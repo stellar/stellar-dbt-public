@@ -1,4 +1,5 @@
 {% set meta_config = {
+    "materialized": "table",
     "datadiff": {
         "unique_key": ["config_setting_name", "valid_from"],
         "exclude_columns": [],

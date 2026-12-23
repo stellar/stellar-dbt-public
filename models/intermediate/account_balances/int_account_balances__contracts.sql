@@ -1,4 +1,5 @@
 {% set meta_config = {
+    "materialized": "table",
     "unique_key": ["day", "account_id", "contract_id"],
     "event_time": "day",
     "partition_by": {

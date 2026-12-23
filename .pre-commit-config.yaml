@@ -69,11 +69,20 @@ repos:
         files: ^scripts/(docs_lint|test_docs_lint)\.py$
 
       - id: check-model-config
-        name: Every model declares a config block
+        name: Every model config sets materialized, and datadiff where required
         entry: python scripts/check_model_config.py
         language: python
         pass_filenames: false
-        files: ^(models/.*\.sql|scripts/check_model_config\.py)$
+        # Not limited to changed files: deleting a model can leave a stale
+        # exception behind, and pre-commit does not pass deleted files.
+        always_run: true
+
+      - id: check-model-config-tests
+        name: check_model_config.py unit tests
+        entry: python scripts/test_check_model_config.py
+        language: python
+        pass_filenames: false
+        files: ^scripts/(check_model_config|test_check_model_config)\.py$
 
       - id: cleanup
         name: Cleanup .env.tmp
