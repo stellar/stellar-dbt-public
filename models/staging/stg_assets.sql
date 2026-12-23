@@ -1,3 +1,5 @@
+{{ config(materialized='view') }}
+
 with
     base_asset_list as (
         select

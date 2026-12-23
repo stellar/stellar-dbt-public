@@ -68,6 +68,13 @@ repos:
         # second but there is no reason to run them on every commit.
         files: ^scripts/(docs_lint|test_docs_lint)\.py$
 
+      - id: check-model-config
+        name: Every model declares a config block
+        entry: python scripts/check_model_config.py
+        language: python
+        pass_filenames: false
+        files: ^(models/.*\.sql|scripts/check_model_config\.py)$
+
       - id: cleanup
         name: Cleanup .env.tmp
         entry: ./pre-commit/cleanup.sh
