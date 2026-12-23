@@ -1,4 +1,5 @@
 {% set meta_config = {
+    "materialized": "view",
     "tags": ["evicted_keys"]
 } %}
 
