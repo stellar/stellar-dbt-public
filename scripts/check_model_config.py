@@ -20,7 +20,11 @@ CONFIG_CALL = re.compile(r"\{\{-?\s*config\s*\(")
 
 
 def has_config(sql):
-    """True if `sql` calls config() outside a Jinja comment."""
+    """True if `sql` calls config() outside a Jinja comment.
+
+    SQL comments and string literals are searched on purpose. Jinja renders
+    before BigQuery sees the SQL, so dbt applies a config() call inside them.
+    """
     return bool(CONFIG_CALL.search(JINJA_COMMENT.sub("", sql)))
 
 
