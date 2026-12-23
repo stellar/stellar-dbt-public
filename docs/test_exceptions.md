@@ -25,6 +25,12 @@ could see them without opening the file. Two rows arrived this way:
 | `sac_asset_code_matches_metadata_symbol` | XLM SAC `CAS3J7GY…OWMA` | publishes `native` as its SEP-41 symbol while staging rewrites `asset_code` to `XLM` |
 | `token_transfers_no_negative_circulating_supply` | `CB4PO24U…34E4` | non-compliant custom token that burns more than it mints; outside our control |
 
+The same test also carves out three K2 lending tokens (`kUSDC`, `kPYUSD`,
+`variableDebtXLM`). Their burn amounts include accrued interest, and mints before their
+2026-12-19 contract upgrade used a non-SEP-41 event format that `token_transfers` skips,
+so burns can exceed mints. Other K2 tokens are not exempt and need their own rows if
+they start failing.
+
 A structural row still needs a `reason`, and it is still validated — the point is
 that it is visible and reviewable in one place, not that it is unchecked.
 
